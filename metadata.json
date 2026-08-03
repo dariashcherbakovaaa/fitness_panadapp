@@ -1,0 +1,6 @@
+{
+  "name": "PandaFit - Workout & Progress Tracker",
+  "description": "Fitness tracker featuring Flex Panda symbol. Log workout sessions, customize training routines, track weights, reps, cycles, and view personal records.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
