@@ -113,7 +113,7 @@ export function saveWorkoutHistory(history: WorkoutLog[]): void {
 export async function saveWorkoutHistoryRemote(history: WorkoutLog[]): Promise<void> {
   try {
     const upserts = history.map((log) => ({ id: log.id, payload: log }));
-    const { error } = await supabase.from('workout_history').upsert(upserts, { onConflict: ['id'] });
+    const { error } = await supabase.from('workouts').upsert(upserts, { onConflict: ['id'] });
     if (error) throw error;
   } catch (e) {
     console.error('Failed to save workout history to Supabase:', e);
@@ -122,7 +122,7 @@ export async function saveWorkoutHistoryRemote(history: WorkoutLog[]): Promise<v
 
 export async function addWorkoutLogRemote(log: WorkoutLog): Promise<void> {
   try {
-    const { error } = await supabase.from('workout_history').upsert({ id: log.id, payload: log }, { onConflict: ['id'] });
+    const { error } = await supabase.from('workouts').upsert({ id: log.id, payload: log }, { onConflict: ['id'] });
     if (error) throw error;
   } catch (e) {
     console.error('Failed to add workout log to Supabase:', e);
@@ -131,7 +131,7 @@ export async function addWorkoutLogRemote(log: WorkoutLog): Promise<void> {
 
 export async function deleteWorkoutLogRemote(id: string): Promise<void> {
   try {
-    const { error } = await supabase.from('workout_history').delete().eq('id', id);
+    const { error } = await supabase.from('workouts').delete().eq('id', id);
     if (error) throw error;
   } catch (e) {
     console.error('Failed to delete workout log from Supabase:', e);
@@ -141,9 +141,8 @@ export async function deleteWorkoutLogRemote(id: string): Promise<void> {
 export async function fetchWorkoutHistoryRemote(): Promise<WorkoutLog[]> {
   try {
     const { data, error } = await supabase
-      .from('workout_history')
-      .select('payload')
-      .order('created_at', { ascending: false });
+      .from('workouts')
+      .select('payload');
 
     if (error) throw error;
     if (!Array.isArray(data)) return [];
