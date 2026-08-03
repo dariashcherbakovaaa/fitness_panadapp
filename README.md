@@ -12,14 +12,13 @@ View your app in AI Studio: https://ai.studio/apps/579f1f3d-cf14-4639-8cf8-481e9
 
 **Prerequisites:**  Node.js
 
-
 1. Install dependencies:
    `npm install`
 2. Copy `.env.example` to `.env.local` and set your secrets.
    - `GEMINI_API_KEY` for Gemini AI API access
    - `VITE_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_URL` from your Supabase project
    - `VITE_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from Supabase project settings
-4. Run the app locally:
+3. Run the app locally:
    `npm run dev`
 
 ## Deploy to Vercel
